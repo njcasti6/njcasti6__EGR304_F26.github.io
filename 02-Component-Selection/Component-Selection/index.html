@@ -748,6 +748,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#summary-of-selected-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summary of Selected Components
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1202,6 +1211,15 @@
   <a href="#5-interface-pin-table-weight-board-hub-j1" class="md-nav__link">
     <span class="md-ellipsis">
       5. Interface Pin Table (Weight board → Hub J1)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-of-selected-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summary of Selected Components
     </span>
   </a>
   
@@ -1697,6 +1715,49 @@
 </tbody>
 </table>
 <p>Other board connections: the 5 V output of the L7805CV feeds the power input of the Curiosity Nano; the instrumentation amplifier (MCP6004) output after the RC filter → <strong>RA0 (ADC)</strong>; the tare / calibrate button → <strong>RB0</strong> (digital input).</p>
+<h2 id="summary-of-selected-components">Summary of Selected Components</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Selected part</th>
+<th>Manufacturer</th>
+<th>Why it was chosen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load cell (100 g)</td>
+<td>TAL221 (SparkFun 14727)</td>
+<td>HT Sensor Technology</td>
+<td>100 g rating matches the dose, real datasheet, ±0.05% accuracy</td>
+</tr>
+<tr>
+<td>Instrumentation amplifier</td>
+<td>MCP6004-I/P (three-op-amp build)</td>
+<td>Microchip</td>
+<td>$0.59 vs $9.87 for the AD623, runs from the 5 V rail, tare removes the offset</td>
+</tr>
+<tr>
+<td>5 V regulator</td>
+<td>L7805CV</td>
+<td>STMicroelectronics</td>
+<td>1.5 A at 5 V, no switching noise near the millivolt signal</td>
+</tr>
+<tr>
+<td>9 V wall adapter</td>
+<td>WSU090-0800</td>
+<td>Triad Magnetics</td>
+<td>9 V at 800 mA, lowest cost, in stock</td>
+</tr>
+<tr>
+<td>Microcontroller board</td>
+<td>PIC18F57Q43 Curiosity Nano (DM164150)</td>
+<td>Microchip</td>
+<td>Built-in programmer, with the ADC and DAC the board needs</td>
+</tr>
+</tbody>
+</table>
 
 
 
