@@ -558,6 +558,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sensor-signal-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sensor Signal Chain
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#microcontroller-pins" class="md-nav__link">
     <span class="md-ellipsis">
       Microcontroller Pins
@@ -938,6 +947,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sensor-signal-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sensor Signal Chain
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#microcontroller-pins" class="md-nav__link">
     <span class="md-ellipsis">
       Microcontroller Pins
@@ -981,16 +999,16 @@
   <h1>Individual Block Diagram</h1>
 
 <h2 id="overview">Overview</h2>
-<p>This is the individual block diagram for the weight sensing board of Team 102's Project Aurora. The board detects when a dose is lifted out of the cup using a 100 g load cell. It has a sensor and no actuator, and it reports status to the hub (Reminder &amp; Alerts) board over an 8-pin ribbon cable.</p>
+<p>This block diagram is for the weight sensing board for Team 102's Project Aurora. The board detects when a dose is lifted out of the cup using a 100 g load cell and detects when the doseage has been dispensed. It has a 100g load cell that reports status to the hub (Reminder &amp; Alerts) board over an 8-pin ribbon cable.</p>
 <ul>
-<li>Power source: a 9 V barrel jack (Same Sky PJ-102AH) regulated down to 5 V by an L7805CV. The PIC18F57Q43 Curiosity Nano produces the 3.3 V logic supply.</li>
-<li>Sensor: an HT Sensor Technology 100 g load cell, read through an Analog Devices AD623ANZ instrumentation amplifier and an RC low-pass filter into the ADC on RA0.</li>
+<li>Power source: a 9 V barrel jack (Same Sky PJ-102AH) regulated down to 5 V by an L7805CV. The 5 V feeds the power input of the PIC18F57Q43 Curiosity Nano, which produces the 3.3 V logic supply.</li>
+<li>Sensor: an HT Sensor Technology TAL221 100 g load cell, read through an instrumentation amplifier built from a Microchip MCP6004 op-amp and an RC low-pass filter into the ADC on RA0.</li>
 <li>Other input: a tare / calibrate button on RB0.</li>
-<li>Team connections: one ribbon cable (J1 to the hub's J1) carrying five digital signals, one analog signal and ground. See the pin tables below.</li>
+<li>Team connections: one ribbon cable (J1 to the hub's J1) carrying five digital signals, one analog signal, ground and one spare pin. See the pin tables below.</li>
 </ul>
 <h2 id="block-diagram">Block Diagram</h2>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../Team%20102%20-%20Natalia%20Castillo-Diaz%20-%20Project%20Aurora.drawio.png" data-desc-position="bottom"><img alt="Weight sensing block diagram, Team 102 Project Aurora" src="../Team%20102%20-%20Natalia%20Castillo-Diaz%20-%20Project%20Aurora.drawio.png"></a></p>
-<p>Arrows point toward the receiving block. Gray connector pins are spare. Click the image to enlarge it.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="BlockDiagramNataliaCastilloDiaz.drawio.png" data-desc-position="bottom"><img alt="Weight sensing block diagram, Team 102 Project Aurora" src="BlockDiagramNataliaCastilloDiaz.drawio.png"></a></p>
+<p>Arrows point toward the receiving block. The gray connector pin is spare. Click the image to enlarge it.</p>
 <h2 id="parts">Parts</h2>
 <table>
 <thead>
@@ -1022,8 +1040,8 @@
 </tr>
 <tr>
 <td>Instrumentation amplifier</td>
-<td>Analog Devices</td>
-<td>AD623ANZ</td>
+<td>Microchip</td>
+<td>MCP6004 (quad op-amp)</td>
 <td>3.3 V</td>
 </tr>
 <tr>
@@ -1070,6 +1088,43 @@
 <td>3.3 V</td>
 <td>Yes (Curiosity Nano)</td>
 <td>See the Curiosity Nano user guide</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sensor-signal-chain">Sensor Signal Chain</h2>
+<table>
+<thead>
+<tr>
+<th>Connection</th>
+<th>Type</th>
+<th>Range</th>
+<th>Pins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load cell to instrumentation amplifier</td>
+<td>Analog</td>
+<td>0 to 10 mV</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Instrumentation amplifier to RC low-pass filter</td>
+<td>Analog</td>
+<td>0 to 3.3 V</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RC low-pass filter to ADC (RA0)</td>
+<td>Analog</td>
+<td>0 to 3.3 V</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Tare / calibrate button to RB0</td>
+<td>Digital</td>
+<td>n/a</td>
+<td>1</td>
 </tr>
 </tbody>
 </table>
@@ -1122,7 +1177,7 @@
 </tr>
 <tr>
 <td>DO</td>
-<td>RD4</td>
+<td>RB5</td>
 <td>HEARTBEAT_A</td>
 <td>Out</td>
 </tr>
@@ -1135,7 +1190,7 @@
 </tbody>
 </table>
 <h2 id="ribbon-cable-weight-j1-to-hub-j1">Ribbon Cable: Weight J1 to Hub J1</h2>
-<p>All board-to-board signals are 3.3 V logic and active HIGH. Pins 1 to 5 are digital, pins 6 and 7 are analog, and pin 8 is ground.</p>
+<p>All board-to-board signals are 3.3 V logic and active HIGH. Pins 1 to 6 are digital (pin 3 is spare), pin 7 is ground, and pin 8 is analog.</p>
 <table>
 <thead>
 <tr>
@@ -1163,10 +1218,10 @@
 </tr>
 <tr>
 <td>3</td>
-<td>WEIGHT_FAULT</td>
-<td>Weight</td>
-<td>RD2</td>
-<td>Bad reading</td>
+<td>Spare</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>Not used</td>
 </tr>
 <tr>
 <td>4</td>
@@ -1179,29 +1234,29 @@
 <td>5</td>
 <td>HEARTBEAT_A</td>
 <td>Weight</td>
-<td>RD4</td>
+<td>RB5</td>
 <td>1 Hz "alive"</td>
 </tr>
 <tr>
 <td>6</td>
-<td>WEIGHT_LEVEL</td>
+<td>WEIGHT_FAULT</td>
 <td>Weight</td>
-<td>RA2</td>
-<td>0 to 3.3 V = 0 to 100 g</td>
+<td>RD2</td>
+<td>Bad reading</td>
 </tr>
 <tr>
 <td>7</td>
-<td>Spare</td>
-<td>n/a</td>
-<td>n/a</td>
-<td>Not used</td>
-</tr>
-<tr>
-<td>8</td>
 <td>GND</td>
 <td>n/a</td>
 <td>GND</td>
 <td>Ground</td>
+</tr>
+<tr>
+<td>8</td>
+<td>WEIGHT_LEVEL</td>
+<td>Weight</td>
+<td>RA2</td>
+<td>0 to 3.3 V = 0 to 100 g</td>
 </tr>
 </tbody>
 </table>
