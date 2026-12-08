@@ -724,6 +724,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-the-power-budget-was-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      How the Power Budget Was Used
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#resouces" class="md-nav__link">
     <span class="md-ellipsis">
       Resouces
@@ -893,6 +902,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-the-power-budget-was-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      How the Power Budget Was Used
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#resouces" class="md-nav__link">
     <span class="md-ellipsis">
       Resouces
@@ -934,6 +952,71 @@
 <h2 id="conclusions">Conclusions</h2>
 <p>The estimated power requirements of the subsystem were compared with the capabilities of the selected power supply and voltage regulator. The results of the power budget show whether the available power is sufficient to operate the Curiosity Nano, load cell, instrumentation amplifier, LED, and supporting circuitry simultaneously.</p>
 <p>The power budget also helped identify the amount of available capacity between the expected subsystem demand and the maximum capability of the power system. This is important because the design should not operate continuously at the maximum rating of the power supply or regulator. It helped confirm the suitability of the selected power architecture and provides a useful reference as the subsystem progresses from prototyping to the final PCB.</p>
+<h2 id="how-the-power-budget-was-used">How the Power Budget Was Used</h2>
+<p><strong>Method.</strong> I listed every part that draws current from the 5 V rail, found its supply current in its datasheet (typical and maximum), and added them to get the total board current. Because the L7805CV is a linear regulator, the current drawn from the 9 V adapter is the 5 V load plus the regulator's own quiescent current (about 8 mA), so I calculated both the load and the adapter side. Power in watts is each current times its rail voltage.</p>
+<table>
+<thead>
+<tr>
+<th>Load (5 V rail)</th>
+<th>Typical current</th>
+<th>Budgeted maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PIC18F57Q43 Curiosity Nano (MCU)</td>
+<td>[15 mA]</td>
+<td>[20 mA]</td>
+</tr>
+<tr>
+<td>TAL221 load cell bridge (5 V excitation)</td>
+<td>[5–14 mA, from the bridge resistance]</td>
+<td>[14 mA]</td>
+</tr>
+<tr>
+<td>MCP6004 (four op amps, about 0.1 mA each)</td>
+<td>[0.4 mA]</td>
+<td>[0.6 mA]</td>
+</tr>
+<tr>
+<td>Debug LED D1 through R5 (1 kΩ)</td>
+<td>[3 mA]</td>
+<td>[3 mA]</td>
+</tr>
+<tr>
+<td>Test-point resistor R3 (1 kΩ to TP2)</td>
+<td>[5 mA]</td>
+<td>[5 mA]</td>
+</tr>
+<tr>
+<td>Tare button pull-up R4 (10 kΩ, when pressed)</td>
+<td>[0.5 mA]</td>
+<td>[0.5 mA]</td>
+</tr>
+<tr>
+<td><strong>Total on the 5 V rail</strong></td>
+<td><strong>[about 30–38 mA]</strong></td>
+<td><strong>[about 43 mA]</strong></td>
+</tr>
+<tr>
+<td>L7805CV quiescent current</td>
+<td>[8 mA]</td>
+<td>[8 mA]</td>
+</tr>
+<tr>
+<td><strong>Total drawn from the 9 V adapter</strong></td>
+<td><strong>[about 38–46 mA, 0.35–0.41 W]</strong></td>
+<td><strong>[about 51 mA, 0.46 W]</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regulator heat.</strong> The L7805CV dissipates (9 V − 5 V) × load current plus 9 V × its quiescent current, which is about [0.22 W] at the maximum load. With a TO-220 thermal resistance of about 50 °C/W, that is a rise of about [11 °C], so no heatsink is needed.</p>
+<p><strong>Conclusions.</strong>
+1. The board draws about [50 mA] at worst, which is under [4%] of the L7805CV's 1.5 A rating and under [7%] of the 800 mA WSU090-0800 adapter. That is far more than the required 25% margin.
+2. The 500 mA fuse F1 is about ten times the maximum load, so it protects against faults without nuisance trips.
+3. The largest loads are the Curiosity Nano and the load cell bridge. R3 wastes about 5 mA just for a test point, so I could raise it to 10 kΩ to save that current.
+4. The budget shows the 9 V supply has plenty of headroom above the roughly 7 V the L7805CV needs, so the regulator stays in regulation under all expected conditions.
+5. The estimates exclude the Nano's USB debugger, which is powered from the USB cable and not from this rail.</p>
 <h2 id="resouces">Resouces</h2>
 <p>The power budget as a PDF download is available <a href="PowerBudgetNatalia.xps"><em>here</em></a>, and a Microsoft Excel Sheet <a href="PowerBudgetNatalia.xps"><em>here</em></a>.</p>
 
