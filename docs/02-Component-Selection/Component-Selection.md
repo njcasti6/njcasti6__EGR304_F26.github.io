@@ -208,3 +208,13 @@ This page compares at least three solutions for each major component on the Weig
 | 8 | WEIGHT_LEVEL | RA2 (DAC1) | Analog output, 0–3.3 V | To Hub |
  
 Other board connections: the 5 V output of the L7805CV feeds the power input of the Curiosity Nano; the instrumentation amplifier (MCP6004) output after the RC filter → **RA0 (ADC)**; the tare / calibrate button → **RB0** (digital input).
+
+## Summary of Selected Components
+
+| Component | Selected part | Manufacturer | Why it was chosen |
+|---|---|---|---|
+| Load cell (100 g) | TAL221 (SparkFun 14727) | HT Sensor Technology | 100 g rating matches the dose, real datasheet, ±0.05% accuracy |
+| Instrumentation amplifier | MCP6004-I/P (three-op-amp build) | Microchip | $0.59 vs $9.87 for the AD623, runs from the 5 V rail, tare removes the offset |
+| 5 V regulator | L7805CV | STMicroelectronics | 1.5 A at 5 V, no switching noise near the millivolt signal |
+| 9 V wall adapter | WSU090-0800 | Triad Magnetics | 9 V at 800 mA, lowest cost, in stock |
+| Microcontroller board | PIC18F57Q43 Curiosity Nano (DM164150) | Microchip | Built-in programmer, with the ADC and DAC the board needs |
