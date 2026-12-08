@@ -1232,7 +1232,7 @@
 
 <h1 id="component-selection">Component Selection</h1>
 <p><strong>Team 102 – Project Aurora · Member A – Weight Sensing (Natalia Castillo-Diaz)</strong></p>
-<p>This page compares at least three solutions for each major component on the Weight Sensing board. Every component below belongs to the <strong>Weight Sensing subsystem</strong>. Excluded per the assignment: the microcontroller (PIC18F57Q43 Curiosity Nano), passives (including the RC low-pass filter), the tare pushbutton, and the PJ-102AH barrel jack connector.</p>
+<p>This page compares at least three solutions for each major component on the Weight Sensing board. Every component below belongs to the Weight Sensing subsystem. Excluded: the microcontroller (PIC18F57Q43 Curiosity Nano), passives (including the RC low-pass filter), the tare pushbutton, and the PJ-102AH barrel jack connector.</p>
 <hr>
 <h2 id="1-load-cell-100-g-weight-sensing">1. Load Cell (100 g) — <strong>Weight Sensing</strong></h2>
 <h3 id="option-1-sparkfun-14727-ht-sensor-technology-tal221-100-g-straight-bar-load-cell">Option 1. SparkFun 14727 / HT Sensor Technology TAL221, 100 g straight-bar load cell</h3>
@@ -1335,7 +1335,7 @@
 </tbody>
 </table>
 <p><strong>Choice: Option 1, SparkFun 14727 / TAL221.</strong></p>
-<p><strong>Rationale:</strong> The TAL221 has a real manufacturer datasheet, a 100 g rating that matches our dose-removal sensing, and it is already the part the rest of the board is designed around. The Phidgets 3139_0 saves about $7.50, but its lower rated output (600 µV/V) pushes the amplifier gain near the AD623's limit and leaves little margin for noise and offset. The FRC4130 has better accuracy, but its 300 g range wastes signal on a 100 g job and it costs far more. The TAL221 is the best balance of range, documentation, and cost for this project.</p>
+<p><strong>Rationale:</strong> The TAL221 has a real manufacturer datasheet, a 100 g rating that matches our dose-removal sensing, and it is already the part the rest of the board is designed around. The Phidgets 3139_0 saves about $7.50, but its lower rated output (600 µV/V) pushes the required amplifier gain near 1000 and leaves little margin for noise and offset. The FRC4130 has better accuracy, but its 300 g range wastes signal on a 100 g job and it costs far more. The TAL221 is the best balance of range, documentation, and cost for this project.</p>
 <hr>
 <h2 id="2-instrumentation-amplifier-weight-sensing">2. Instrumentation Amplifier — <strong>Weight Sensing</strong></h2>
 <h3 id="option-1-analog-devices-ad623anz-8-pdip">Option 1. Analog Devices AD623ANZ, 8-PDIP</h3>
@@ -1428,7 +1428,7 @@
 <td>Input offset is up to 4.5 mV, about the same size as the load cell's full-scale signal, so a high-gain first stage would saturate or need heavy offset trimming</td>
 </tr>
 <tr>
-<td>Three op amps form the instrumentation amp and the fourth can build an active low-pass filter, replacing the RC filter block</td>
+<td>Three op amps form the instrumentation amp and the fourth is spare for a buffer or an active filter</td>
 <td>Needs tightly matched resistors (0.1% or better), or common-mode rejection suffers</td>
 </tr>
 <tr>
@@ -1445,8 +1445,8 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Choice: Option 1, Analog Devices AD623ANZ.</strong></p>
-<p><strong>Rationale:</strong> Compared with the INA125P, the AD623 has lower input offset (25 µV vs 50 µV), lower supply current (375 µA vs 460 µA), a faster 800 kHz bandwidth (vs 150 kHz), rail-to-rail output, a smaller 8-pin package, a lower price ($9.87 vs $12.78), and a shorter lead time (10 vs 20 weeks). Its rail-to-rail output matches the 3.3 V ADC input of the microcontroller. The custom op amp build is the least expensive, but its 4.5 mV input offset is comparable to the load cell's signal and its gain and common-mode rejection would depend on matched resistors, whereas the AD623 has about 25 µV offset and a built-in gain-setting scheme that suits the TAL221's few-millivolt output.</p>
+<p><strong>Choice: Option 3, custom instrumentation amplifier built from a Microchip MCP6004-I/P.</strong></p>
+<p><strong>Rationale:</strong> The AD623ANZ and INA125P are better amplifiers on paper, with input offsets of 25 µV and 50 µV, but they cost $9.87 and $12.78 each, while one MCP6004 costs $0.59. The main drawback of the MCP6004 is its input offset of up to 4.5 mV, which is the same size as the TAL221's few-millivolt output. This design accepts that for two reasons. First, the gain is set with resistors, and a first-stage gain near 100 instead of 1000 keeps the offset-driven error at the output well inside the supply rails. Second, the tare / calibrate button and the software tare remove the remaining DC offset before each measurement, so only changes in weight matter. The MCP6004 also runs from the 5 V rail with rail-to-rail input and output, comes in an easy-to-solder 14-pin DIP, and leaves a fourth op amp spare for a buffer or an active filter. Matched 0.1% resistors will be used to protect common-mode rejection. The trade-off is more design and tuning work than a purpose-built part, which is acceptable for the cost saving.</p>
 <hr>
 <h2 id="3-5-v-voltage-regulator-weight-sensing">3. 5 V Voltage Regulator — <strong>Weight Sensing</strong></h2>
 <h3 id="option-1-stmicroelectronics-l7805cv-linear-regulator-to-220">Option 1. STMicroelectronics L7805CV, linear regulator, TO-220</h3>
@@ -1654,10 +1654,10 @@
 </tr>
 <tr>
 <td>3</td>
-<td>WEIGHT_FAULT</td>
-<td>RD2</td>
-<td>Digital output</td>
-<td>To Hub</td>
+<td>(spare)</td>
+<td>—</td>
+<td>—</td>
+<td>Greyed out in the diagram</td>
 </tr>
 <tr>
 <td>4</td>
@@ -1669,34 +1669,34 @@
 <tr>
 <td>5</td>
 <td>HEARTBEAT_A</td>
-<td>RD4</td>
+<td>RB5</td>
 <td>Digital output</td>
 <td>To Hub</td>
 </tr>
 <tr>
 <td>6</td>
-<td>WEIGHT_LEVEL</td>
-<td>RA2 (DAC1)</td>
-<td>Analog output, 0–3.3 V</td>
+<td>WEIGHT_FAULT</td>
+<td>RD2</td>
+<td>Digital output</td>
 <td>To Hub</td>
 </tr>
 <tr>
 <td>7</td>
-<td>(unused)</td>
-<td>—</td>
-<td>—</td>
-<td>Greyed out in the diagram</td>
-</tr>
-<tr>
-<td>8</td>
 <td>GND</td>
 <td>—</td>
 <td>Ground</td>
 <td></td>
 </tr>
+<tr>
+<td>8</td>
+<td>WEIGHT_LEVEL</td>
+<td>RA2 (DAC1)</td>
+<td>Analog output, 0–3.3 V</td>
+<td>To Hub</td>
+</tr>
 </tbody>
 </table>
-<p>Other board connections: load cell amplifier output after the RC filter → <strong>RA0 (ADC)</strong>; tare / calibrate button → <strong>RB0 (digital input)</strong>; 5 V regulator output → Curiosity Nano 5 V power in.</p>
+<p>Other board connections: the 5 V output of the L7805CV feeds the power input of the Curiosity Nano; the instrumentation amplifier (MCP6004) output after the RC filter → <strong>RA0 (ADC)</strong>; the tare / calibrate button → <strong>RB0</strong> (digital input).</p>
 
 
 
