@@ -15,7 +15,7 @@ This block diagram is for the weight sensing board for Team 102's Project Aurora
  
 ## Block Diagram
  
-![Weight sensing block diagram, Team 102 Project Aurora](BlockDiagramNataliaCastilloDiaz.drawio.png)
+![Weight sensing block diagram, Team 102 Project Aurora](BlockDiagramNataliaCastilloDiaz.png)
  
 Arrows point toward the receiving block. The gray connector pin is spare. Click the image to enlarge it.
  
